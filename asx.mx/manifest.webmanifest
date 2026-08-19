@@ -1,0 +1,14 @@
+{
+  "name": "ASX — Negocios que sí encuentras",
+  "short_name": "ASX",
+  "description": "Directorio de negocios mexicanos y páginas creadas con ASX.",
+  "lang": "es-MX",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#f7f9fc",
+  "theme_color": "#0b2e66",
+  "icons": [
+    {"src": "/img/circulogo.png", "sizes": "200x200", "type": "image/png", "purpose": "any maskable"}
+  ]
+}
+

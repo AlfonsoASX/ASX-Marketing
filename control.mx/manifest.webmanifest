@@ -1,0 +1,11 @@
+{
+  "name": "Control.mx — ASX Marketing OS",
+  "short_name": "Control.mx",
+  "description": "Tu equipo de marketing en un solo lugar.",
+  "lang": "es-MX",
+  "start_url": "/inicio",
+  "display": "standalone",
+  "background_color": "#f5f7fb",
+  "theme_color": "#123f91",
+  "icons": [{"src":"/img/icon-control.webp","sizes":"192x192","type":"image/webp","purpose":"any maskable"}]
+}

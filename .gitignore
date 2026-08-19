@@ -1,0 +1,16 @@
+# Secretos: nunca se versionan
+.env
+.env.*
+!.env.example
+
+# Basura del sistema
+.DS_Store
+Thumbs.db
+
+# Caché de compilación del portal
+asx.mx/p/
+asx.mx/almacen/
+
+# Dependencias
+node_modules/
+vendor/

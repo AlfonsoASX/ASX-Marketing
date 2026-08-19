@@ -1,0 +1,76 @@
+# ===========================================================================
+# asx.mx · Portal público ASX Marketing OS
+# Contrato de URLs: sección 12 de la especificación v2.0
+# ===========================================================================
+
+Options -Indexes -MultiViews
+DirectoryIndex index.php
+
+# --- Compresión --------------------------------------------------------------
+<IfModule mod_deflate.c>
+    AddOutputFilterByType DEFLATE text/html text/css text/plain text/xml
+    AddOutputFilterByType DEFLATE application/javascript application/json
+    AddOutputFilterByType DEFLATE application/xml image/svg+xml
+</IfModule>
+
+<IfModule mod_brotli.c>
+    AddOutputFilterByType BROTLI_COMPRESS text/html text/css text/plain text/xml
+    AddOutputFilterByType BROTLI_COMPRESS application/javascript application/json
+    AddOutputFilterByType BROTLI_COMPRESS application/xml image/svg+xml
+</IfModule>
+
+# --- Caché de estáticos (RNF-003) --------------------------------------------
+<IfModule mod_expires.c>
+    ExpiresActive On
+    ExpiresByType text/css                "access plus 1 year"
+    ExpiresByType application/javascript  "access plus 1 year"
+    ExpiresByType image/webp              "access plus 1 year"
+    ExpiresByType image/avif              "access plus 1 year"
+    ExpiresByType image/png               "access plus 1 year"
+    ExpiresByType image/jpeg              "access plus 1 year"
+    ExpiresByType image/svg+xml           "access plus 1 year"
+    ExpiresByType font/woff2              "access plus 1 year"
+</IfModule>
+
+<FilesMatch "\.(css|js|webp|avif|png|jpe?g|svg|woff2)$">
+    Header set Cache-Control "public, max-age=31536000, immutable"
+</FilesMatch>
+
+# --- Seguridad (RNF-022) -----------------------------------------------------
+<IfModule mod_headers.c>
+    Header always set Strict-Transport-Security "max-age=63072000; includeSubDomains; preload"
+    Header always set X-Content-Type-Options "nosniff"
+    Header always set Referrer-Policy "strict-origin-when-cross-origin"
+    Header always set X-Frame-Options "SAMEORIGIN"
+    Header always set Permissions-Policy "geolocation=(), microphone=(), camera=(), interest-cohort=()"
+    Header unset X-Powered-By
+</IfModule>
+
+# --- Bloqueo de archivos internos --------------------------------------------
+<FilesMatch "^\.(env|htaccess|git)">
+    Require all denied
+</FilesMatch>
+
+RewriteEngine On
+
+# HTTPS obligatorio
+RewriteCond %{HTTPS} !=on
+RewriteCond %{HTTP:X-Forwarded-Proto} !https
+RewriteRule ^(.*)$ https://%{HTTP_HOST}/$1 [R=301,L]
+
+# Canonicaliza a www (una sola forma de host)
+RewriteCond %{HTTP_HOST} ^asx\.mx$ [NC]
+RewriteRule ^(.*)$ https://www.asx.mx/$1 [R=301,L]
+
+# Directorios privados fuera del alcance web
+RewriteRule ^(config|src|vistas|datos|almacen)/ - [F,L]
+
+# Estáticos existentes se sirven directo
+RewriteCond %{REQUEST_FILENAME} -f
+RewriteCond %{REQUEST_URI} \.(css|js|webp|avif|png|jpe?g|gif|svg|ico|woff2?|txt|xml|json|map)$
+RewriteRule ^ - [L]
+
+# Todo lo demás pasa por el front controller
+RewriteRule ^ index.php [L]
+
+ErrorDocument 404 /index.php

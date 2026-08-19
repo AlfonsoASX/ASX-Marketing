@@ -1,0 +1,13 @@
+@import url('/assets/base/css/light/main.css');
+@import url('/assets/plugins/css/light/perfect-scrollbar/perfect-scrollbar.css');
+@import url('/assets/plugins/src/waves/waves.min.css');
+@import url('./structure.css');
+/*
+    Importing highlight.js CSS code 
+
+    Just for demo purpose only
+	
+	@Note:-  monokai-sublime.css stylesheet is for highliting the code;
+
+*/
+@import '/assets/plugins/src/highlight/styles/monokai-sublime.css';

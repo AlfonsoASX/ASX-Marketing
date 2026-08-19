@@ -1,0 +1,65 @@
+# ===========================================================================
+# control.mx · Aplicación autenticada de ASX Marketing OS
+#
+# control.mx es 100% noindex, nofollow (12.5 / CT-12). Se monta en un servidor
+# distinto al del portal: todo lo necesario para funcionar vive en esta carpeta.
+# ===========================================================================
+
+Options -Indexes -MultiViews
+DirectoryIndex index.php
+
+<IfModule mod_deflate.c>
+    AddOutputFilterByType DEFLATE text/html text/css text/plain text/xml
+    AddOutputFilterByType DEFLATE application/javascript application/json
+    AddOutputFilterByType DEFLATE application/xml image/svg+xml
+</IfModule>
+
+<IfModule mod_brotli.c>
+    AddOutputFilterByType BROTLI_COMPRESS text/html text/css application/javascript application/json
+</IfModule>
+
+<IfModule mod_expires.c>
+    ExpiresActive On
+    ExpiresByType text/css               "access plus 1 year"
+    ExpiresByType application/javascript "access plus 1 year"
+    ExpiresByType image/webp             "access plus 1 year"
+    ExpiresByType image/png              "access plus 1 year"
+    ExpiresByType image/svg+xml          "access plus 1 year"
+    ExpiresByType font/woff2             "access plus 1 year"
+</IfModule>
+
+<FilesMatch "\.(css|js|webp|png|jpe?g|svg|woff2?|ttf|eot)$">
+    Header set Cache-Control "public, max-age=31536000, immutable"
+</FilesMatch>
+
+<IfModule mod_headers.c>
+    Header always set Strict-Transport-Security "max-age=63072000; includeSubDomains; preload"
+    Header always set X-Content-Type-Options "nosniff"
+    Header always set X-Frame-Options "DENY"
+    Header always set Referrer-Policy "same-origin"
+    Header always set Permissions-Policy "geolocation=(), microphone=(), camera=(), payment=()"
+
+    # Ninguna página de control.mx es indexable (CT-12).
+    Header always set X-Robots-Tag "noindex, nofollow, noarchive"
+    Header unset X-Powered-By
+</IfModule>
+
+<FilesMatch "^\.(env|htaccess|git)">
+    Require all denied
+</FilesMatch>
+
+RewriteEngine On
+
+RewriteCond %{HTTPS} !=on
+RewriteCond %{HTTP:X-Forwarded-Proto} !https
+RewriteRule ^(.*)$ https://%{HTTP_HOST}/$1 [R=301,L]
+
+# Directorios privados fuera del alcance web
+RewriteRule ^(config|src|vistas|datos)/ - [F,L]
+
+# Estáticos existentes se sirven directo
+RewriteCond %{REQUEST_FILENAME} -f
+RewriteCond %{REQUEST_URI} \.(css|js|webp|png|jpe?g|gif|svg|ico|woff2?|ttf|eot|map|json|txt)$
+RewriteRule ^ - [L]
+
+RewriteRule ^ index.php [L]

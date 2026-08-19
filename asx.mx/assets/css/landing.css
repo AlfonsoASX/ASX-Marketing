@@ -1,0 +1,297 @@
+/* ===========================================================================
+   asx.mx · Hoja de la landing compilada.
+   Se inserta EN LÍNEA en el artefacto publicado: una landing no hace ninguna
+   petición de CSS bloqueante. Presupuesto ≤ 14 KB minificado (RNF-002).
+
+   La identidad de marca del cliente entra como propiedades personalizadas
+   (--marca, --marca-oscura), nunca como CSS escrito por el usuario (RF-055).
+   =========================================================================== */
+
+:root {
+  --marca: #14357e;
+  --marca-oscura: #0e2456;
+  --marca-suave: #e8eefb;
+  --l-texto: #16233f;
+  --l-suave: #5b6473;
+  --l-linea: #e4e7ec;
+  --l-fondo: #fff;
+  --l-alterno: #f6f7f9;
+  --l-verde: #1fa457;
+  --l-radio: 14px;
+  --l-ancho: 1080px;
+  --l-fuente: "Figtree", system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+body, h1, h2, h3, p, ul, ol, figure, dl, dd { margin: 0; }
+ul[class] { list-style: none; padding: 0; }
+img, svg, picture { max-width: 100%; display: block; }
+input, select, textarea, button { font: inherit; color: inherit; }
+
+body {
+  font-family: var(--l-fuente);
+  color: var(--l-texto);
+  background: var(--l-fondo);
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+
+a { color: var(--marca); }
+:focus-visible { outline: 3px solid var(--marca); outline-offset: 2px; }
+
+h1, h2, h3 { line-height: 1.18; font-weight: 800; letter-spacing: -.02em; }
+h1 { font-size: clamp(1.9rem, 1.3rem + 2.6vw, 3.1rem); }
+h2 { font-size: clamp(1.4rem, 1.1rem + 1.4vw, 2.15rem); }
+h3 { font-size: clamp(1.05rem, .97rem + .5vw, 1.3rem); }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: .01ms !important;
+    transition-duration: .01ms !important;
+  }
+}
+
+.l-contenedor { width: 100%; max-width: var(--l-ancho); margin-inline: auto; padding-inline: 20px; }
+.l-bloque { padding: clamp(38px, 5.5vw, 76px) 0; }
+.l-bloque--alterno { background: var(--l-alterno); }
+.l-centro { text-align: center; }
+.l-oculto-visual { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+/* --- Botones ---------------------------------------------------------------- */
+
+.l-boton {
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+  min-height: 48px;
+  padding: 14px 28px;
+  border: 2px solid transparent;
+  border-radius: var(--l-radio);
+  background: var(--marca);
+  color: #fff;
+  font-weight: 700;
+  text-decoration: none;
+  text-align: center;
+  transition: background .16s ease, transform .16s ease;
+}
+.l-boton:hover { background: var(--marca-oscura); color: #fff; }
+.l-boton:active { transform: translateY(1px); }
+.l-boton--linea { background: transparent; color: var(--marca); border-color: var(--marca); }
+.l-boton--linea:hover { background: var(--marca-suave); color: var(--marca); }
+.l-boton--bloque { width: 100%; }
+
+/* --- Encabezado de la landing ----------------------------------------------- */
+
+.l-cabecera {
+  position: sticky; top: 0; z-index: 40;
+  background: rgba(255, 255, 255, .94);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid var(--l-linea);
+}
+.l-cabecera__fila { display: flex; align-items: center; gap: 16px; min-height: 62px; }
+.l-cabecera__marca { font-weight: 800; font-size: 1.05rem; color: var(--l-texto); text-decoration: none; }
+.l-cabecera__acciones { margin-left: auto; display: flex; gap: 10px; align-items: center; }
+
+/* --- Portada ---------------------------------------------------------------- */
+
+.l-portada {
+  background:
+    radial-gradient(900px 380px at 80% -10%, color-mix(in srgb, var(--marca) 16%, transparent), transparent 65%),
+    linear-gradient(180deg, var(--marca-suave), var(--l-fondo));
+  padding: clamp(46px, 7vw, 96px) 0 clamp(38px, 5vw, 72px);
+}
+.l-portada__gancho { max-width: 18ch; margin-bottom: 16px; }
+.l-portada__apoyo { max-width: 56ch; font-size: clamp(1.02rem, .98rem + .35vw, 1.22rem); color: var(--l-suave); margin-bottom: 28px; }
+.l-portada__acciones { display: flex; gap: 12px; flex-wrap: wrap; }
+.l-portada__nota { margin-top: 16px; font-size: .86rem; color: var(--l-suave); }
+
+/* --- Texto ------------------------------------------------------------------ */
+
+.l-texto__cuerpo { max-width: 68ch; color: var(--l-suave); font-size: 1.03rem; margin-top: 12px; }
+
+/* --- Logotipos -------------------------------------------------------------- */
+
+.l-logos { display: flex; flex-wrap: wrap; gap: 12px 28px; align-items: center; justify-content: center; }
+.l-logos__marca {
+  font-weight: 700; color: var(--l-suave); font-size: .95rem;
+  padding: 8px 16px; border: 1px solid var(--l-linea); border-radius: 999px; background: var(--l-fondo);
+}
+.l-logos__titulo { text-align: center; font-size: .8rem; text-transform: uppercase; letter-spacing: .1em; color: var(--l-suave); margin-bottom: 18px; }
+
+/* --- Galería ---------------------------------------------------------------- */
+
+.l-galeria { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px; margin-top: 22px; }
+.l-galeria figure { margin: 0; }
+.l-galeria__hueco {
+  aspect-ratio: 4 / 3;
+  border-radius: var(--l-radio);
+  background: var(--marca-suave);
+  display: grid; place-items: center;
+  color: var(--l-suave); font-size: .84rem; text-align: center; padding: 14px;
+}
+
+/* --- Precios ---------------------------------------------------------------- */
+
+.l-planes { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 18px; margin-top: 26px; align-items: start; }
+.l-plan {
+  background: var(--l-fondo);
+  border: 1px solid var(--l-linea);
+  border-radius: 18px;
+  padding: 26px;
+  display: flex; flex-direction: column; gap: 12px;
+}
+.l-plan--destacado { border: 2px solid var(--marca); box-shadow: 0 10px 30px rgba(0, 0, 0, .08); }
+.l-plan__nombre { font-weight: 800; }
+.l-plan__precio { font-size: 1.8rem; font-weight: 900; color: var(--marca); line-height: 1.1; }
+.l-plan__detalle { font-size: .86rem; color: var(--l-suave); }
+.l-plan__lista { display: grid; gap: 8px; font-size: .92rem; color: var(--l-suave); }
+.l-plan__lista li { display: flex; gap: 8px; align-items: flex-start; }
+.l-plan__lista li::before { content: "✓"; color: var(--l-verde); font-weight: 800; }
+.l-nota { font-size: .84rem; color: var(--l-suave); margin-top: 18px; }
+
+/* --- Testimonios ------------------------------------------------------------ */
+
+.l-testimonios { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 18px; margin-top: 26px; }
+.l-testimonio { background: var(--l-fondo); border: 1px solid var(--l-linea); border-radius: var(--l-radio); padding: 24px; margin: 0; }
+.l-testimonio blockquote { margin: 0 0 14px; font-size: 1rem; }
+.l-testimonio figcaption { font-size: .86rem; color: var(--l-suave); }
+.l-testimonio figcaption strong { display: block; color: var(--l-texto); }
+
+/* --- Preguntas -------------------------------------------------------------- */
+
+.l-faq { max-width: 74ch; margin-top: 24px; }
+.l-pregunta { border: 1px solid var(--l-linea); border-radius: var(--l-radio); background: var(--l-fondo); margin-bottom: 10px; }
+.l-pregunta summary {
+  padding: 17px 20px; font-weight: 700; cursor: pointer; list-style: none;
+  display: flex; justify-content: space-between; gap: 12px; align-items: center; min-height: 44px;
+}
+.l-pregunta summary::-webkit-details-marker { display: none; }
+.l-pregunta summary::after { content: "+"; font-size: 1.4rem; font-weight: 400; color: var(--l-suave); line-height: 1; }
+.l-pregunta[open] summary::after { content: "−"; }
+.l-pregunta__cuerpo { padding: 0 20px 18px; color: var(--l-suave); }
+
+/* --- Formulario ------------------------------------------------------------- */
+
+.l-formulario-caja {
+  max-width: 620px; margin-inline: auto;
+  background: var(--l-fondo);
+  border: 1px solid var(--l-linea);
+  border-radius: 20px;
+  padding: clamp(22px, 3vw, 34px);
+  box-shadow: 0 8px 30px rgba(0, 0, 0, .06);
+}
+.l-formulario { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; margin-top: 20px; }
+.l-campo { display: flex; flex-direction: column; gap: 6px; }
+.l-campo--completo { grid-column: 1 / -1; }
+.l-campo label { font-weight: 600; font-size: .9rem; }
+.l-campo .l-req { color: #e11d48; }
+.l-entrada {
+  min-height: 48px;
+  padding: 12px 14px;
+  border: 1px solid var(--l-linea);
+  border-radius: 10px;
+  background: var(--l-fondo);
+  width: 100%;
+}
+.l-entrada:focus { outline: 2px solid var(--marca); border-color: var(--marca); }
+.l-entrada[aria-invalid="true"] { border-color: #e11d48; }
+textarea.l-entrada { min-height: 108px; resize: vertical; }
+.l-error { font-size: .82rem; color: #e11d48; font-weight: 600; }
+
+.l-consentimiento {
+  grid-column: 1 / -1;
+  display: flex; gap: 10px; align-items: center;
+  min-height: 44px;
+  font-size: .84rem; color: var(--l-suave);
+  background: var(--l-alterno); border-radius: 10px; padding: 12px;
+}
+.l-consentimiento input { width: 22px; height: 22px; flex-shrink: 0; accent-color: var(--marca); }
+
+/* Honeypot: nunca visible, nunca enfocable por teclado (RF-072). */
+.l-trampa { position: absolute !important; left: -9999px; opacity: 0; pointer-events: none; }
+
+/* La página de gracias es un ESTADO de la misma URL, no una ruta nueva (D-10). */
+.l-gracias { display: none; text-align: center; padding: 22px 0; }
+.l-formulario-caja[data-estado="enviado"] .l-formulario,
+.l-formulario-caja[data-estado="enviado"] .l-formulario-caja__intro { display: none; }
+.l-formulario-caja[data-estado="enviado"] .l-gracias { display: block; }
+.l-gracias__icono {
+  width: 56px; height: 56px; margin: 0 auto 14px;
+  border-radius: 50%; background: #dcfce7; color: var(--l-verde);
+  display: grid; place-items: center; font-size: 1.6rem; font-weight: 800;
+}
+
+@media (max-width: 560px) {
+  .l-formulario { grid-template-columns: 1fr; }
+}
+
+/* --- Mapa ------------------------------------------------------------------- */
+
+.l-mapa {
+  aspect-ratio: 16 / 9;
+  margin-top: 20px;
+  border-radius: var(--l-radio);
+  border: 1px solid var(--l-linea);
+  background: var(--marca-suave);
+  display: grid; place-items: center; text-align: center; padding: 20px;
+  color: var(--l-suave);
+}
+
+/* --- Cuenta regresiva ------------------------------------------------------- */
+
+.l-regresiva { display: flex; gap: 12px; justify-content: center; margin-top: 22px; flex-wrap: wrap; }
+.l-regresiva__caja {
+  background: var(--l-fondo); border: 1px solid var(--l-linea); border-radius: var(--l-radio);
+  padding: 14px 18px; min-width: 78px; text-align: center;
+}
+.l-regresiva__valor { font-size: 1.9rem; font-weight: 900; color: var(--marca); line-height: 1; font-variant-numeric: tabular-nums; }
+.l-regresiva__etiqueta { font-size: .74rem; text-transform: uppercase; letter-spacing: .08em; color: var(--l-suave); margin-top: 4px; }
+
+/* --- Botón flotante de WhatsApp (RF-059) ------------------------------------ */
+
+.l-wa {
+  position: fixed;
+  right: 18px; bottom: 18px;
+  z-index: 60;
+  display: inline-flex; align-items: center; gap: 10px;
+  min-height: 56px;
+  padding: 14px 20px;
+  border-radius: 999px;
+  background: #25d366;
+  color: #fff;
+  font-weight: 700;
+  text-decoration: none;
+  box-shadow: 0 8px 24px rgba(37, 211, 102, .38);
+}
+.l-wa:hover { background: #1eb85a; color: #fff; }
+.l-wa svg { width: 24px; height: 24px; flex-shrink: 0; }
+.l-wa--izquierda { right: auto; left: 18px; }
+
+@media (max-width: 560px) {
+  .l-wa { padding: 14px; }
+  .l-wa span { display: none; }
+}
+
+/* --- Pie de la landing ------------------------------------------------------ */
+
+.l-pie { background: var(--l-alterno); border-top: 1px solid var(--l-linea); padding: 34px 0 22px; margin-top: 20px; }
+.l-pie__fila { display: flex; flex-wrap: wrap; gap: 16px; justify-content: space-between; font-size: .88rem; color: var(--l-suave); }
+.l-pie a { color: var(--l-suave); }
+
+/* Sello del plan gratis: discreto, nunca degrada la landing (RF-310). */
+.l-sello {
+  text-align: center;
+  padding: 14px 20px;
+  font-size: .78rem;
+  color: var(--l-suave);
+  border-top: 1px solid var(--l-linea);
+}
+.l-sello a { font-weight: 700; color: var(--l-suave); }
+.l-sello a:hover { color: var(--marca); }
+
+/* --- Aviso de token de liga (solo en vista de prueba) ------------------------ */
+
+.l-cinta-liga {
+  background: #16233f; color: #fff;
+  padding: 8px 20px; font-size: .8rem; text-align: center;
+}
+.l-cinta-liga strong { color: #9db8f5; }

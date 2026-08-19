@@ -1,0 +1,14 @@
+{
+  "name": "ASX Control — Marketing OS",
+  "short_name": "ASX Control",
+  "description": "Tus páginas, tus contactos y tu embudo de ventas en un solo lugar.",
+  "lang": "es-MX",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#F6F7F9",
+  "theme_color": "#14357E",
+  "icons": [
+    { "src": "/img/logocontrol.png", "sizes": "512x512", "type": "image/png", "purpose": "any" }
+  ]
+}

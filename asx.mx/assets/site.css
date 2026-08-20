@@ -125,8 +125,6 @@
   .page-hero .container { display: grid; gap: 1rem; }
   .page-hero h1 { font-size: clamp(2.2rem,5vw,4.2rem); }
   .breadcrumbs { display: flex; flex-wrap: wrap; gap: .4rem; color: var(--muted); font-size: .85rem; }
-  .toolbar { display: flex; flex-wrap: wrap; align-items: center; gap: .75rem; margin-bottom: 1.25rem; }
-  .toolbar > :first-child { flex: 1 1 280px; }
   .profile-hero { display: grid; grid-template-columns: 130px 1fr auto; gap: 1.5rem; align-items: center; }
   .profile-logo { width: 130px; aspect-ratio: 1; display: grid; place-items: center; border-radius: 28px; background: var(--navy); color: #fff; font-size: 2.2rem; font-weight: 900; }
   .profile-layout { display: grid; grid-template-columns: minmax(0,1.45fr) minmax(280px,.55fr); gap: 1.5rem; align-items: start; }

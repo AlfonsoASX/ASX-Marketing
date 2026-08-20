@@ -100,6 +100,8 @@ check_contains "$ASX_URL" /metricool 'class="lp lp--violet"'
 check_contains "$ASX_URL" /lozzania 'class="lp lp--plum"'
 check_status "$ASX_URL" /consulta-homeopatica 301
 check_contains "$ASX_URL" /salud-y-bienestar/puebla-puebla 'noindex, follow'
+check_not_contains "$ASX_URL" /salud-y-bienestar 'Filtrar por nombre o ciudad'
+check_not_contains "$ASX_URL" /salud-y-bienestar 'Mejor calificados'
 check_header "$ASX_URL" '/impulsa-tu-negocio?c=demo' '^Cache-Control: no-store$'
 check_header "$ASX_URL" /cuenta '^Cache-Control: no-store$'
 check_header "$ASX_URL" /cuenta '^X-Robots-Tag: noindex, nofollow, noarchive$'

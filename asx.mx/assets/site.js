@@ -85,14 +85,6 @@ $$('[data-demo-form]').forEach((form) => form.addEventListener('submit', (event)
   }, 450);
 }));
 
-const searchInput = $('[data-live-search]');
-searchInput?.addEventListener('input', () => {
-  const term = searchInput.value.trim().toLocaleLowerCase('es-MX');
-  $$('[data-search-item]').forEach((item) => {
-    item.hidden = term !== '' && !item.textContent.toLocaleLowerCase('es-MX').includes(term);
-  });
-});
-
 const signInForm = $('[data-signin-form]');
 signInForm?.addEventListener('submit', (event) => {
   event.preventDefault();

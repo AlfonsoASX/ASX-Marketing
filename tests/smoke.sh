@@ -23,6 +23,14 @@ check_contains() {
   fi
 }
 
+check_not_contains() {
+  local base="$1" route="$2" pattern="$3"
+  if curl -sS "${base}${route}" | rg -q "$pattern"; then
+    echo "FAIL ${route}: no debe contener ${pattern}"
+    FAILURES=$((FAILURES + 1))
+  fi
+}
+
 check_count() {
   local base="$1" route="$2" pattern="$3" expected="$4"
   local count
@@ -41,7 +49,19 @@ check_header() {
   fi
 }
 
-ASX_200=(/ /categorias /salud /salud/merida-yucatan /@clinica-nova /impulsa-tu-negocio /buscar /privacidad /terminos /contacto /robots.txt /sitemap.xml)
+check_order() {
+  local base="$1" route="$2" first="$3" second="$4" third="$5" body first_line second_line third_line
+  body="$(curl -sS "${base}${route}")"
+  first_line="$(printf '%s' "$body" | rg -n -m1 "$first" | cut -d: -f1)"
+  second_line="$(printf '%s' "$body" | rg -n -m1 "$second" | cut -d: -f1)"
+  third_line="$(printf '%s' "$body" | rg -n -m1 "$third" | cut -d: -f1)"
+  if [[ -z "$first_line" || -z "$second_line" || -z "$third_line" ]] || ! (( first_line < second_line && second_line < third_line )); then
+    echo "FAIL ${route}: orden esperado ${first} → ${second} → ${third}"
+    FAILURES=$((FAILURES + 1))
+  fi
+}
+
+ASX_200=(/ /categorias /comida-y-bebidas /salud-y-bienestar /salud-y-bienestar/merida-yucatan /@clinica-nova /transformacion-digital /ingresar /cuenta /impulsa-tu-negocio /buscar /privacidad /terminos /contacto /robots.txt /sitemap.xml)
 for route in "${ASX_200[@]}"; do check_status "$ASX_URL" "$route" 200; done
 check_status "$ASX_URL" /salud/merida 404
 check_status "$ASX_URL" /Metricool 404
@@ -49,18 +69,40 @@ check_status "$ASX_URL" /salud/merida-yucatan/extra 404
 check_status "$ASX_URL" '/salud/m%C3%A9rida-yucatan' 404
 check_status "$ASX_URL" /no-existe 404
 check_status "$ASX_URL" /pagina-retirada 410
-check_status "$ASX_URL" /salud/ 301
+check_status "$ASX_URL" /salud-y-bienestar/ 301
 check_status "$ASX_URL" /landing/impulsa-tu-negocio 301
 check_contains "$ASX_URL" / '<link rel="canonical" href="https://asx.mx/">'
 check_contains "$ASX_URL" '/impulsa-tu-negocio?c=demo' 'noindex, follow'
 check_contains "$ASX_URL" '/impulsa-tu-negocio?c=demo' '<link rel="canonical" href="https://asx.mx/impulsa-tu-negocio">'
 check_contains "$ASX_URL" /@clinica-nova 'LocalBusiness'
 check_contains "$ASX_URL" / 'SearchAction'
-check_contains "$ASX_URL" /sitemap.xml 'salud/merida-yucatan'
+check_contains "$ASX_URL" /sitemap.xml 'salud-y-bienestar/merida-yucatan'
 check_contains "$ASX_URL" '/buscar?q=sin-coincidencias-xyz' 'No encontramos coincidencias'
-check_count "$ASX_URL" /categorias 'class="card-link"' 18
-check_contains "$ASX_URL" /salud/puebla-puebla 'noindex, follow'
+check_count "$ASX_URL" /categorias 'class="category-card"' 22
+check_count "$ASX_URL" / 'class="category-card"' 22
+check_count "$ASX_URL" / 'class="landing-card"' 6
+check_count "$ASX_URL" / 'class="landing-card__preview"' 6
+check_count "$ASX_URL" / 'Crea tu página gratis' 1
+check_order "$ASX_URL" / 'Explora por categoría' 'Páginas recientes' 'Negocios recientes'
+check_contains "$ASX_URL" / '<a class="button button--ghost" href="/ingresar" data-account-link>Iniciar sesión</a>'
+check_contains "$ASX_URL" /ingresar 'Negocios favoritos'
+check_contains "$ASX_URL" /cuenta 'Desde ASX no se crean ni administran páginas de negocio'
+check_contains "$ASX_URL" /cuenta 'noindex, nofollow, noarchive'
+check_contains "$ASX_URL" /transformacion-digital '/assets/landing.css'
+check_contains "$ASX_URL" /transformacion-digital 'class="lp lp--midnight"'
+check_not_contains "$ASX_URL" /transformacion-digital '/assets/site.css'
+check_not_contains "$ASX_URL" /transformacion-digital 'class="site-header"'
+check_not_contains "$ASX_URL" /transformacion-digital 'class="site-footer"'
+check_contains "$ASX_URL" /consultoriohomeopaticovizcaino 'class="lp lp--sage"'
+check_contains "$ASX_URL" /ruta-charra 'class="lp lp--terracotta"'
+check_contains "$ASX_URL" /mejor-hosting-mexico 'class="lp lp--electric"'
+check_contains "$ASX_URL" /metricool 'class="lp lp--violet"'
+check_contains "$ASX_URL" /lozzania 'class="lp lp--plum"'
+check_status "$ASX_URL" /consulta-homeopatica 301
+check_contains "$ASX_URL" /salud-y-bienestar/puebla-puebla 'noindex, follow'
 check_header "$ASX_URL" '/impulsa-tu-negocio?c=demo' '^Cache-Control: no-store$'
+check_header "$ASX_URL" /cuenta '^Cache-Control: no-store$'
+check_header "$ASX_URL" /cuenta '^X-Robots-Tag: noindex, nofollow, noarchive$'
 
 CONTROL_ROUTES=(
   /ingresar /registro /recuperar /verificar /dos-pasos /onboarding /inicio /notificaciones

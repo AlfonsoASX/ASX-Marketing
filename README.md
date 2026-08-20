@@ -2,7 +2,7 @@
 
 Este repositorio contiene dos aplicaciones PHP 8.2+ independientes. Comparten la definición de producto, pero **no comparten archivos en tiempo de ejecución**:
 
-- `asx.mx/`: portal público, perfiles y landings. Renderizado desde servidor, SEO técnico y presupuesto de recursos mínimo.
+- `asx.mx/`: portal público, perfiles, landings y cuenta de visitante para favoritos e historial. Renderizado desde servidor, SEO técnico y presupuesto de recursos mínimo.
 - `control.mx/`: aplicación autenticada y panel administrativo. En esta entrega usa datos demostrativos y no se conecta a Supabase.
 
 La fuente de verdad funcional está en `doc/especificacion-plataforma-marketing-asx-v2.md`. La matriz que relaciona módulos con interfaces está en `doc/cobertura-interfaces.md`.
@@ -39,4 +39,3 @@ Con ambos servidores activos:
 Cada carpeta puede copiarse por separado al `DocumentRoot` de un servidor Apache + PHP-FPM. Cada una incluye su `.htaccess`, router local, manifiesto PWA, service worker, recursos, logotipos y código PHP. Ninguna requiere la carpeta `plantilla/` al desplegar.
 
 Los archivos `.env` existentes no se leen en esta fase. Cuando se conecte Supabase, las variables y adaptadores se deberán configurar por dominio; cualquier tabla nueva deberá comenzar con `cdx_` de acuerdo con la instrucción del proyecto.
-

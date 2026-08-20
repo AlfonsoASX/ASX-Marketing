@@ -6,13 +6,14 @@ Esta matriz audita la entrega contra la especificación v2.0 con el alcance acor
 
 | Área | Rutas / interfaz | Cobertura visible |
 |---|---|---|
-| Portada | `/` | Buscador, categorías, recomendados, CTA a registro |
-| Categorías | `/categorias`, `/salud`, etc. | Galería, filtros, paginación preparada y estado vacío |
-| Categoría + ciudad | `/salud/merida-yucatan` | Breadcrumb, listado, canonical; variante sin resultados `noindex` |
+| Portada | `/` | 22 categorías oficiales, landings recientes y negocios recientes, en ese orden |
+| Categorías | `/categorias`, `/comida-y-bebidas`, etc. | Taxonomía e imágenes de referencia, galería, filtros y estado vacío |
+| Categoría + ciudad | `/salud-y-bienestar/merida-yucatan` | Breadcrumb, listado, canonical; variante sin resultados `noindex` |
 | Perfil de negocio | `/@clinica-nova` | Datos, horario, WhatsApp, servicios, landings, JSON-LD LocalBusiness |
-| Landing publicada | `/impulsa-tu-negocio` | HTML SSR, formulario, WhatsApp-ready, FAQ schema, sello ASX |
+| Landings publicadas | `/transformacion-digital`, `/consultoriohomeopaticovizcaino`, `/ruta-charra`, `/mejor-hosting-mexico`, `/metricool`, `/lozzania` | Ficha con preview 600×315, título y descripción; HTML/CSS SSR independiente del portal, seis temas, metadatos sociales y datos estructurados |
 | Liga rastreada | `/impulsa-tu-negocio?c=…` | Página normal, canonical limpio, `noindex`, `no-store` |
 | Buscar | `/buscar` | Consulta, resultados, estado útil, siempre `noindex` |
+| Cuenta visitante | `/ingresar`, `/cuenta` | Sesión de interfaz, favoritos e historial persistentes en el dispositivo; sin controles de publicación |
 | Legal | `/privacidad`, `/terminos`, `/contacto` | Aviso, ARCO, términos y formulario de contacto mock |
 | Contrato de ruta | 301 barra final y `/landing/{slug}`; 404; `/pagina-retirada` 410 | Códigos y pantallas específicas |
 | Descubrimiento | `/robots.txt`, `/sitemap.xml` | Directivas y URLs canónicas |
@@ -58,3 +59,4 @@ Esta matriz audita la entrega contra la especificación v2.0 con el alcance acor
 - `prefers-reduced-motion`, modo oscuro en Control y PWA en ambos dominios.
 - Estados vacíos, explicaciones y siguiente acción.
 - Ningún recurso de ejecución se importa desde `plantilla/` ni desde el otro dominio.
+- Las imágenes de las 22 categorías viven optimizadas dentro de `asx.mx`; el portal no depende del almacenamiento externo para renderizarlas.
